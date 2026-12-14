@@ -1,0 +1,58 @@
+/* Slides: the WhatsApp banner look on a 1600 x 900 canvas, used by the projector and the admin previews */
+.stage { position: fixed; inset: 0; background: var(--bg); cursor: none; }
+.slide { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--cream); animation: appear .5s ease both; --led: var(--font-led), monospace; }
+.canvas { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; text-align: center; }
+.canvas > * { position: absolute; }
+.canvas h2, .canvas h3, .canvas p { margin: 0; }
+.canvas img { display: block; max-width: none; }
+/* Drawn well past the canvas so screens that are not 16:9 are still covered. */
+.paper { inset: -800px; background: linear-gradient(var(--grid) 1px, transparent 1px) center / 40px 40px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) center / 40px 40px; }
+.none { left: 0; right: 0; top: 420px; text-align: center; font-size: 40px; color: var(--muted); }
+.stage > .none { position: absolute; }
+@keyframes appear { from { opacity: 0; } }
+
+.logorow { left: 0; right: 0; height: 0; display: flex; align-items: center; justify-content: center; }
+.logorow img { flex: none; animation: appear .7s .1s both; }
+.mark { left: 50%; transform: translateX(-50%); }
+.mark img { animation: wipe .9s .1s cubic-bezier(.6, 0, .2, 1) both; }
+.mark p { margin-top: .55em; line-height: 1.2; font-weight: 600; letter-spacing: .5em; padding-left: .5em; white-space: nowrap; }
+.pulse { left: 0; width: 1600px; height: 0; }
+.pulse svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.pulse path { fill: none; stroke: var(--orange); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; animation: draw 1.8s ease-out both; }
+.pulse circle { fill: var(--orange); }
+.pulse h2 { position: absolute; left: 0; right: 0; top: 0; transform: translateY(-50%); color: var(--orange); font: 900 60px/1 var(--led); letter-spacing: .02em; white-space: pre; animation: appear .6s .4s both; }
+.line { left: 0; right: 0; line-height: 1.3; font-weight: 600; letter-spacing: .4em; padding-left: .4em; white-space: pre; animation: appear .7s .6s both; }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+.head { left: 80px; right: 80px; top: 56px; display: grid; justify-items: center; gap: 30px; }
+.head h2 { max-width: 100%; font-size: 56px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.codes { left: 0; right: 0; display: flex; justify-content: center; animation: appear .5s both; }
+.codes article { display: grid; justify-items: center; align-content: start; }
+.codes .qr { display: block; width: 100%; height: auto; border-radius: 8px; }
+.codes p { margin-top: 22px; font-size: 32px; line-height: 1.25; font-weight: 600; overflow-wrap: anywhere; text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.dots { left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; gap: 12px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: #5b564b; }
+.dots i.on { background: var(--cream); }
+
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.photo.alone { inset: 0; }
+.photo.alone img { object-fit: contain; }
+.slide > .photo.fill { position: absolute; inset: 0; }
+.slide > .photo.fill img { display: block; }
+.speaker { inset: 80px 120px; display: grid; grid-template-columns: 620px 1fr; gap: 100px; align-items: center; text-align: left; }
+.speaker .photo { height: 740px; border-radius: 8px; overflow: hidden; }
+.speaker h2 { font-size: 84px; line-height: 1.08; overflow-wrap: anywhere; text-wrap: balance; }
+.speaker p { margin-top: 24px; font-size: 36px; line-height: 1.4; color: #cfc4b5; white-space: pre-line; }
+.speaker .wm { margin-top: 72px; }
+
+.digits { left: 0; right: 0; top: 455px; transform: translateY(-50%); display: flex; justify-content: center; line-height: 1; white-space: pre; font-weight: 600; transition: color .6s; }
+.digits span { flex: none; display: flex; justify-content: center; }
+.digits.led { font-family: var(--led); font-weight: 900; }
+.digits.paused { opacity: .5; }
+.bar { left: 200px; right: 200px; top: 690px; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; background: currentColor; transform-origin: 0 0; }
+.foot { left: 80px; right: 80px; top: 742px; font-size: 34px; line-height: 1.3; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.still, .still * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .slide, .slide * { animation: none !important; transition: none !important; } }
