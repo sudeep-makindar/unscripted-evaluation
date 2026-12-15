@@ -70,3 +70,6 @@ CREATE TABLE IF NOT EXISTS photos (
   id TEXT PRIMARY KEY,
   image TEXT NOT NULL
 );
+
+-- A password set by hand for one team; NULL means the derived one is used.
+ALTER TABLE teams ADD COLUMN IF NOT EXISTS custom_password TEXT;

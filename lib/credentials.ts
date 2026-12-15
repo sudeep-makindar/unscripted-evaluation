@@ -17,6 +17,10 @@ export function teamPassword(unstopId: string, version: number) {
   return `${chars.slice(0, 5).join('')}-${chars.slice(5).join('')}`;
 }
 
+/** The password a team logs in with: one set by hand, else the derived one. */
+export const loginPassword = (t: { unstop_id: string; pw_version: number; custom_password?: string | null }) =>
+  t.custom_password || teamPassword(t.unstop_id, t.pw_version);
+
 export const username = (prefix: string, n: number) => `${prefix}-${String(n).padStart(3, '0')}`;
 
 export function safeEqual(a: string, b: string) {

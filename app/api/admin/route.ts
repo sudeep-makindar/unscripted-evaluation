@@ -26,7 +26,14 @@ export async function POST(req: Request) {
       case 'setOpen': return void (await q('UPDATE rounds SET is_open = $2 WHERE id = $1', [Number(b.id), b.open === true]));
       case 'deleteRound': return void (await q('DELETE FROM rounds WHERE id = $1', [Number(b.id)]));
       case 'clearBooking': return void (await q('DELETE FROM bookings WHERE round_id = $1 AND team_id = $2', [Number(b.roundId), Number(b.teamId)]));
-      case 'resetPassword': return void (await q('UPDATE teams SET pw_version = pw_version + 1 WHERE id = $1', [Number(b.id)]));
+      case 'movePanel': {
+        const [p] = await q('SELECT 1 FROM panels WHERE id = $1 AND round_id = $2', [Number(b.panelId), Number(b.roundId)]);
+        if (!p) throw new UserError('That panel is not in this round.');
+        const [taken] = await q('SELECT 1 FROM bookings x JOIN bookings y ON y.slot_at = x.slot_at WHERE x.round_id = $1 AND x.team_id = $2 AND y.panel_id = $3', [Number(b.roundId), Number(b.teamId), Number(b.panelId)]);
+        if (taken) throw new UserError('That panel already has a team at this time.');
+        return void (await q('UPDATE bookings SET panel_id = $3 WHERE round_id = $1 AND team_id = $2 AND panel_id IS NOT NULL', [Number(b.roundId), Number(b.teamId), Number(b.panelId)]));
+      }
+      case 'resetPassword': return void (await q('UPDATE teams SET pw_version = pw_version + 1, custom_password = NULL WHERE id = $1', [Number(b.id)]));
       case 'deleteTeam': return void (await q('DELETE FROM teams WHERE id = $1', [Number(b.id)]));
       case 'saveEvent': {
         const problem = await saveEvent(b.event ?? {});

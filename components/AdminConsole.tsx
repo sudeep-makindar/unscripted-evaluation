@@ -191,7 +191,7 @@ function Bookings({ state, act }: { state: State; act: Act }) {
               <th className="num">{clock(at)}</th>
               {r.panels.map((p) => {
                 const b = r.bookings.find((x) => x.panelId === p.id && x.at === at);
-                return <td key={p.id} className="cell">{b ? <div className="stack" style={{ gap: 6 }}><span><strong>{b.team}</strong><br /><span className="muted">{b.username}</span></span><Sure label="Clear" sure="Clear slot" onYes={() => act({ action: 'clearBooking', roundId: r.id, teamId: b.teamId }, `${b.team} no longer has a slot in ${r.name}.`)} /></div> : <span className="muted">Free</span>}</td>;
+                return <td key={p.id} className="cell">{b ? <div className="stack" style={{ gap: 6 }}><span><strong>{b.team}</strong><br /><span className="muted">{b.username}</span></span>{(() => { const free = r.panels.filter((o) => o.id !== p.id && !r.bookings.some((x) => x.panelId === o.id && x.at === at)); return free.length ? <select className="compact" value="" aria-label={`Move ${b.team} to another panel`} onChange={(e) => { const to = r.panels.find((o) => o.id === Number(e.target.value)); if (to) act({ action: 'movePanel', roundId: r.id, teamId: b.teamId, panelId: to.id }, `${b.team} moved to ${to.name} at ${clock(at)}.`); }}><option value="">Move to panel…</option>{free.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</select> : null; })()}<Sure label="Clear" sure="Clear slot" onYes={() => act({ action: 'clearBooking', roundId: r.id, teamId: b.teamId }, `${b.team} no longer has a slot in ${r.name}.`)} /></div> : <span className="muted">Free</span>}</td>;
               })}
             </tr>
           ))}</tbody>
